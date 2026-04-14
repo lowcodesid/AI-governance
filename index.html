@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Governance Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0a0a0a;
+    --paper: #ffffff;
+    --paper2: #f2f2f2;
+    --rule: #e0e0e0;
+    --accent: #f05a00;
+    --royal: #1a4fd6;
+    --royal-light: #e8eefb;
+    --muted: #888888;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-dark: 0 4px 20px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Instrument Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  body {
+    background: #e8e8e8;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 20px 16px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .masthead {
+    border-top: 4px solid #f05a00;
+    border-bottom: none;
+    background: #fff;
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 20px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .masthead-left { flex: 1; min-width: 0; }
+  .masthead-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 7vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .masthead-title em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .masthead-meta {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.9;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .edition-tag {
+    display: inline-block;
+    background: #f05a00;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  /* GRID LAYOUT — mobile first, stacks to 1 col, expands on wider screens */
+  .grid { display: grid; gap: 16px; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-2-1 { grid-template-columns: 1fr; }
+  .grid-1-2 { grid-template-columns: 1fr; }
+  .span-2 { grid-column: span 1; }
+  .span-3 { grid-column: span 1; }
+
+  @media (min-width: 600px) {
+    body { padding: 28px 24px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-2-1 { grid-template-columns: 2fr 1fr; }
+    .masthead { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    .masthead-meta { text-align: right; align-self: flex-end; }
+  }
+
+  @media (min-width: 780px) {
+    body { padding: 40px 32px; font-size: 15px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2-1 { grid-template-columns: 2fr 1fr; }
+    .grid-1-2 { grid-template-columns: 1fr 2fr; }
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+  }
+
+  /* BASE CARD — layout only */
+  .card {
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  /* CARD VARIANTS — override bg/color */
+  .card-default {
+    background: var(--paper);
+    box-shadow: var(--shadow);
+  }
+  .card-dark {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: var(--shadow-dark);
+  }
+  .card-accent {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(240,90,0,0.25);
+  }
+  .card-tinted {
+    background: var(--paper2);
+    box-shadow: var(--shadow);
+  }
+  .card-royal {
+    background: var(--royal);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(26,79,214,0.25);
+  }
+  .card-royal .card-num { color: rgba(255,255,255,0.6); }
+  .card-royal .card-title { color: #fff; }
+  .card-royal .rule-list li { border-bottom-color: rgba(255,255,255,0.15); color: #dce6ff; }
+  .card-royal .bullet { color: #fff; }
+
+  /* CARD HEADER */
+  .card-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .card-dark .card-num { color: #7a8a7a; }
+  .card-accent .card-num { color: rgba(255,255,255,0.65); }
+  .card-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .card-dark .card-title { color: var(--paper); }
+  .card-accent .card-title { color: #fff; }
+
+  /* RULE LIST */
+  .rule-list { list-style: none; }
+  .rule-list li {
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--rule);
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .card-dark .rule-list li { border-bottom-color: rgba(255,255,255,0.1); color: #d8cfc0; }
+  .rule-list li:last-child { border-bottom: none; }
+  .bullet {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .card-dark .bullet { color: #f05a00; }
+  .card-accent .bullet { color: rgba(255,255,255,0.8); }
+
+  /* TRAFFIC LIGHT TABLE */
+  .tl-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--rule);
+    font-size: 14px;
+  }
+  .tl-row:last-child { border-bottom: none; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .dot-green { background: #7aaa7a; }
+  .dot-amber { background: #c8a060; }
+  .dot-red { background: #f05a00; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li {
+    font-size: 14px;
+    padding: 8px 0;
+    border-bottom: 0.5px dashed var(--rule);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 14px; height: 14px;
+    border: 1.5px solid #bbb;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* PILL TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tag-outline { border: 0.75px solid var(--rule); color: var(--muted); }
+  .tag-fill { background: var(--accent); color: #fff; }
+  .tag-green { background: #eef3ee; border: 0.75px solid #9aaa9a; color: #4a6a4a; }
+  .tag-amber { background: #f8f0e4; border: 0.75px solid #c8a060; color: #7a5a20; }
+  .tag-red { background: #fff0ea; border: 0.75px solid #f05a00; color: #a03000; }
+  .tag-blue { background: #eef0f6; border: 0.75px solid #8a9aaa; color: #3a4a5a; }
+
+  /* PHASE STRIP — scrollable on mobile */
+  .phase-strip-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .phase-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(150px, 1fr));
+    min-width: 620px;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .phase-cell {
+    padding: 14px;
+    border-right: 0.5px solid rgba(0,0,0,0.07);
+    background: #fff;
+  }
+  .phase-cell:last-child { border-right: none; }
+  .phase-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .phase-name { font-weight: 600; font-size: 15px; margin-bottom: 5px; }
+  .phase-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .section-rule { border: none; border-top: 0.5px solid var(--rule); margin: 4px 0; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-top: 4px;
+  }
+
+  /* KPI ROW */
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .kpi { text-align: center; padding: 18px 8px; }
+  .kpi-val { font-family: var(--serif); font-size: clamp(26px, 5vw, 34px); color: #fff; line-height: 1; margin-bottom: 6px; }
+  .kpi-label { font-size: 12px; color: rgba(255,255,255,0.75); line-height: 1.4; }
+
+  /* QUOTE BLOCK */
+  .pullquote {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--paper);
+    border-left: 3px solid #f05a00;
+    padding-left: 14px;
+    margin-top: 12px;
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 0.5px solid var(--rule);
+    padding-top: 12px;
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  @media print {
+    body { padding: 20px; font-size: 12px; background: #fff; }
+    .masthead-title { font-size: 30px; }
+    .phase-strip-wrap { overflow: visible; }
+    .phase-strip { min-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-left">
+    <div class="edition-tag">Field Reference v1.0</div>
+    <h1 class="masthead-title">AI Governance<br><em>Playbook</em></h1>
+  </div>
+  <div class="masthead-meta">
+    For: AI Enablement Leaders<br>
+    Context: Enterprise Transformation<br>
+    Scope: Strategy → Production<br>
+    Updated: April 2026
+  </div>
+</div>
+
+<!-- ROW 1: The Mandate + 5 Pillars -->
+<div class="grid grid-2-1" style="margin-bottom:20px;">
+
+  <div class="card card-dark">
+    <div class="card-num">01 — The mandate</div>
+    <div class="card-title">What governance<br>actually is</div>
+    <p class="pullquote">"Move fast responsibly — governance is the system that makes speed safe, not slow."</p>
+    <div style="margin-top:14px; font-size:14px; color:#d8cfc0; line-height:1.6;">
+      Governance isn't about control. It's about clarity. Who decides what. Who is accountable. What good looks like. What happens when it doesn't. Done well, it removes the ambiguity that slows AI programmes down — and the risk that stops them getting executive support.
+    </div>
+    <div class="tags" style="margin-top:14px;">
+      <span class="tag" style="border:0.75px solid #f05a00; color:#f05a00; font-family:var(--mono); font-size:9px; padding:2px 7px; letter-spacing:0.08em; text-transform:uppercase;">Accountable</span>
+      <span class="tag" style="border:0.75px solid #f05a00; color:#f05a00; font-family:var(--mono); font-size:9px; padding:2px 7px; letter-spacing:0.08em; text-transform:uppercase;">Transparent</span>
+      <span class="tag" style="border:0.75px solid #f05a00; color:#f05a00; font-family:var(--mono); font-size:9px; padding:2px 7px; letter-spacing:0.08em; text-transform:uppercase;">Repeatable</span>
+      <span class="tag" style="border:0.75px solid #f05a00; color:#f05a00; font-family:var(--mono); font-size:9px; padding:2px 7px; letter-spacing:0.08em; text-transform:uppercase;">Proportionate</span>
+    </div>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-num">The 5 pillars</div>
+    <div class="card-title">What you govern</div>
+    <ul class="rule-list">
+      <li><span class="bullet">01</span><span><strong>Strategy</strong> — What AI we do & why</span></li>
+      <li><span class="bullet">02</span><span><strong>Risk</strong> — What could go wrong</span></li>
+      <li><span class="bullet">03</span><span><strong>Data</strong> — What feeds the models</span></li>
+      <li><span class="bullet">04</span><span><strong>People</strong> — Who can use what, how</span></li>
+      <li><span class="bullet">05</span><span><strong>Outcomes</strong> — Did it work, is it safe</span></li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- PHASE STRIP -->
+<div class="section-label">02 — Enablement lifecycle</div>
+<div class="phase-strip-wrap" style="margin-bottom:20px;">
+<div class="phase-strip">
+  <div class="phase-cell">
+    <div class="phase-num">Phase 01</div>
+    <div class="phase-name">Discover</div>
+    <div class="phase-desc">Map use cases. Score on value, feasibility, risk. Build the pipeline.</div>
+  </div>
+  <div class="phase-cell">
+    <div class="phase-num">Phase 02</div>
+    <div class="phase-name">Validate</div>
+    <div class="phase-desc">Prototype. De-risk investment. Get stakeholder buy-in before full build.</div>
+  </div>
+  <div class="phase-cell">
+    <div class="phase-num">Phase 03</div>
+    <div class="phase-name">Build</div>
+    <div class="phase-desc">Govern data, model selection, security, and responsible AI by design.</div>
+  </div>
+  <div class="phase-cell">
+    <div class="phase-num">Phase 04</div>
+    <div class="phase-name">Deploy</div>
+    <div class="phase-desc">Release with guardrails. Adoption program. Training. Change management.</div>
+  </div>
+  <div class="phase-cell">
+    <div class="phase-num">Phase 05</div>
+    <div class="phase-name">Measure</div>
+    <div class="phase-desc">Track ROI, adoption, risk posture. Report to exec. Iterate.</div>
+  </div>
+</div>
+</div>
+
+<!-- ROW 2: Risk + Use Case Scoring + Dos/Don'ts -->
+<div class="grid grid-3" style="margin-bottom:20px;">
+
+  <div class="card card-tinted">
+    <div class="card-num">03 — Risk classification</div>
+    <div class="card-title">Traffic light model</div>
+    <div class="tl-row"><span class="dot dot-green"></span><span><strong>Low</strong> — Internal productivity tools. Copilot, summarisation, drafting. Fast-track with basic controls.</span></div>
+    <div class="tl-row"><span class="dot dot-amber"></span><span><strong>Medium</strong> — Customer-facing, automated decisions. Full review. Legal, InfoSec, Data sign-off required.</span></div>
+    <div class="tl-row"><span class="dot dot-red"></span><span><strong>High</strong> — Autonomous action, financial or HR impact, regulated context. Board-level sign-off. External audit.</span></div>
+    <div style="margin-top:10px; font-size:13px; color:var(--muted);">Apply this before you write a single line of code. Risk class determines governance tier.</div>
+  </div>
+
+  <div class="card card-default">
+    <div class="card-num">04 — Use case prioritisation</div>
+    <div class="card-title">Score before you build</div>
+    <ul class="rule-list">
+      <li><span class="bullet">V</span><span><strong>Value</strong> — Revenue, cost, CX, efficiency. Quantify it. Estimates are fine.</span></li>
+      <li><span class="bullet">F</span><span><strong>Feasibility</strong> — Data ready? Tech stack compatible? Team capable?</span></li>
+      <li><span class="bullet">R</span><span><strong>Risk</strong> — Regulatory exposure? Reputational? Reversible if wrong?</span></li>
+      <li><span class="bullet">S</span><span><strong>Speed</strong> — Time to first value. Quick wins build mandate.</span></li>
+      <li><span class="bullet">A</span><span><strong>Alignment</strong> — Does leadership care? Is it in the strategy?</span></li>
+    </ul>
+    <div style="margin-top:10px; padding:10px; background:var(--royal-light); border-radius:6px; font-size:13px; color:var(--royal);">
+      Score 1–5 each. Rank by total. Defend deviations explicitly.
+    </div>
+  </div>
+
+  <div class="card card-default">
+    <div class="card-num">05 — Common failure modes</div>
+    <div class="card-title">What kills programmes</div>
+    <ul class="rule-list">
+      <li><span class="bullet" style="color:var(--accent);">✗</span><span>Governance added at the end, not the start</span></li>
+      <li><span class="bullet" style="color:var(--accent);">✗</span><span>No single owner — everyone owns it, nobody does</span></li>
+      <li><span class="bullet" style="color:var(--accent);">✗</span><span>Use cases chosen on excitement, not value</span></li>
+      <li><span class="bullet" style="color:var(--accent);">✗</span><span>Tech team runs it without business buy-in</span></li>
+      <li><span class="bullet" style="color:var(--accent);">✗</span><span>No adoption plan — tools built, nobody uses them</span></li>
+      <li><span class="bullet" style="color:var(--accent);">✗</span><span>ROI claimed before measurement baseline set</span></li>
+      <li><span class="bullet" style="color:var(--accent);">✗</span><span>Shadow AI tolerated — no policy, no visibility</span></li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ROW 3: Responsible AI + Roles + KPIs -->
+<div class="grid grid-3" style="margin-bottom:20px;">
+
+  <div class="card card-default">
+    <div class="card-num">06 — Responsible AI non-negotiables</div>
+    <div class="card-title">Built in, not bolted on</div>
+    <ul class="checklist">
+      <li><span class="check-box"></span><span>Data provenance documented for all training/inference inputs</span></li>
+      <li><span class="check-box"></span><span>Bias assessment run before customer-facing deployment</span></li>
+      <li><span class="check-box"></span><span>Human-in-the-loop defined for high-stakes decisions</span></li>
+      <li><span class="check-box"></span><span>Model explainability requirement set at design stage</span></li>
+      <li><span class="check-box"></span><span>Consent and privacy review with Legal before data use</span></li>
+      <li><span class="check-box"></span><span>Incident response plan documented and tested</span></li>
+      <li><span class="check-box"></span><span>Ongoing monitoring cadence agreed — not set-and-forget</span></li>
+    </ul>
+  </div>
+
+  <div class="card card-royal">
+    <div class="card-num">07 — Governance RACI</div>
+    <div class="card-title">Who does what</div>
+    <ul class="rule-list">
+      <li><span class="bullet" style="color:#fff;">A</span><span><strong>Head of AI</strong> — Owns strategy, roadmap, ROI. Accountable to exec.</span></li>
+      <li><span class="bullet" style="color:#fff;">R</span><span><strong>AI Tech Lead</strong> — Responsible for architecture, model selection, security.</span></li>
+      <li><span class="bullet" style="color:#fff;">C</span><span><strong>InfoSec / Legal</strong> — Consulted on risk tier, data use, compliance.</span></li>
+      <li><span class="bullet" style="color:#fff;">C</span><span><strong>Business Owner</strong> — Consulted on use case value and adoption readiness.</span></li>
+      <li><span class="bullet" style="color:#fff;">I</span><span><strong>Exec / Board</strong> — Informed on progress, risk posture, ROI at cadence.</span></li>
+    </ul>
+    <div style="margin-top:8px; font-size:12px; color:rgba(255,255,255,0.6);">A = Accountable · R = Responsible · C = Consulted · I = Informed</div>
+  </div>
+
+  <div class="card card-dark">
+    <div class="card-num">08 — What good looks like</div>
+    <div class="card-title">12-month success markers</div>
+    <ul class="rule-list">
+      <li><span class="bullet">→</span><span>Prioritised roadmap with clear ROI hypotheses per initiative</span></li>
+      <li><span class="bullet">→</span><span>At least 3 use cases moved from pilot to production</span></li>
+      <li><span class="bullet">→</span><span>Governance framework adopted — not on a shelf</span></li>
+      <li><span class="bullet">→</span><span>Measurable uplift in AI literacy across the org</span></li>
+      <li><span class="bullet">→</span><span>Zero shadow AI incidents — policy known and followed</span></li>
+      <li><span class="bullet">→</span><span>Exec reporting rhythm established with real KPIs</span></li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ROW 4: KPIs + Exec Comms -->
+<div class="section-label">09 — Metrics that matter</div>
+<div class="kpi-row" style="margin-bottom:20px; border-radius:var(--radius); background:var(--royal); box-shadow:0 4px 16px rgba(26,79,214,0.25); overflow:hidden;">
+  <div class="kpi"><div class="kpi-val">%</div><div class="kpi-label">Adoption rate by<br>target user group</div></div>
+  <div class="kpi" style="border-left:0.5px solid rgba(255,255,255,0.2);"><div class="kpi-val">£$</div><div class="kpi-label">Quantified value<br>per use case</div></div>
+  <div class="kpi" style="border-left:0.5px solid rgba(255,255,255,0.2);"><div class="kpi-val">∆t</div><div class="kpi-label">Cycle time reduction<br>in targeted workflows</div></div>
+  <div class="kpi" style="border-left:0.5px solid rgba(255,255,255,0.2);"><div class="kpi-val">0</div><div class="kpi-label">Critical AI incidents<br>post-deployment</div></div>
+</div>
+
+<!-- ROW 5: Exec Narrative + Shadow AI + Quick Ref -->
+<div class="grid grid-3" style="margin-bottom:20px;">
+
+  <div class="card card-default">
+    <div class="card-num">10 — Exec comms formula</div>
+    <div class="card-title">How to report upward</div>
+    <ul class="rule-list">
+      <li><span class="bullet">1</span><span><strong>What we committed to</strong> — the original business case</span></li>
+      <li><span class="bullet">2</span><span><strong>Where we are</strong> — milestone + adoption status</span></li>
+      <li><span class="bullet">3</span><span><strong>What we've proven</strong> — measured value so far</span></li>
+      <li><span class="bullet">4</span><span><strong>What's at risk</strong> — honest blockers, not buried</span></li>
+      <li><span class="bullet">5</span><span><strong>What we need</strong> — specific ask, if any</span></li>
+    </ul>
+    <div style="margin-top:8px; font-size:13px; color:var(--muted);">One slide per initiative. Never lead with technology. Always lead with business outcome.</div>
+  </div>
+
+  <div class="card card-tinted">
+    <div class="card-num">11 — Shadow AI policy</div>
+    <div class="card-title">The silent risk</div>
+    <ul class="rule-list">
+      <li><span class="bullet">→</span><span>Assume it's already happening. Respond with enablement, not just prohibition.</span></li>
+      <li><span class="bullet">→</span><span>Publish an approved tools list. Make safe options easy to access.</span></li>
+      <li><span class="bullet">→</span><span>Create a fast-track intake for teams wanting to try new tools.</span></li>
+      <li><span class="bullet">→</span><span>Define what data must never leave the organisation. Make it simple.</span></li>
+      <li><span class="bullet">→</span><span>Amnesty period — invite teams to declare what they're using now.</span></li>
+    </ul>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-num">12 — Quick reference</div>
+    <div class="card-title">The one-page test</div>
+    <ul class="rule-list">
+      <li><span class="bullet">?</span><span>Does this use case have a named business owner?</span></li>
+      <li><span class="bullet">?</span><span>Has risk been classified before any build started?</span></li>
+      <li><span class="bullet">?</span><span>Is there a measurable success metric defined?</span></li>
+      <li><span class="bullet">?</span><span>Do we know what data this model will use?</span></li>
+      <li><span class="bullet">?</span><span>Is there a human escalation path if it fails?</span></li>
+      <li><span class="bullet">?</span><span>Has Legal/InfoSec been consulted?</span></li>
+      <li><span class="bullet">?</span><span>Is there an adoption plan beyond "we'll train people"?</span></li>
+    </ul>
+    <div style="margin-top:8px; font-size:13px; color:rgba(255,255,255,0.75);">If you can't answer yes to all 7 — stop. Fix the gaps first.</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <span>AI Governance Playbook · Field Reference v1.0 · April 2026</span>
+  <span>Sid Lammata · AI Strategy & Enablement · <a href="/cdn-cgi/l/email-protection" class="__cf_ema
