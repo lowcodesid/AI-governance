@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Governance Playbook</title>
+<title>AI Governance Playbook · Sid Lammata</title>
+<meta name="description" content="A one-page AI governance playbook organised around five phases: Discover, Shape and Govern, Prototype, Deliver, Embed.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -320,230 +321,340 @@
     .phase-strip-wrap { overflow: visible; }
     .phase-strip { min-width: unset; }
   }
+  /* PHASE SECTIONS */
+  .phase-cell { text-decoration: none; color: inherit; display: block; }
+  .phase-cell:hover { background: var(--paper2); }
+  .phase-gate {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 0.5px dashed var(--rule);
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .phase-gate b { font-family: var(--mono); font-weight: 500; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .phase-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    margin: 28px 0 12px;
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+    scroll-margin-top: 16px;
+  }
+  .phase-head-num { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .phase-head-name { font-family: var(--serif); font-size: 26px; line-height: 1.1; }
+  .phase-head-intent { font-size: 14px; color: var(--muted); flex-basis: 100%; }
+  .phase-chip {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 0.75px solid var(--rule);
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    white-space: nowrap;
+  }
+  .note { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .footer a { color: inherit; }
 </style>
 </head>
 <body>
 
 <!-- MASTHEAD -->
-<div class="masthead">
+<header class="masthead">
   <div class="masthead-left">
-    <div class="edition-tag">Field Reference v1.0</div>
+    <div class="edition-tag">Field Reference v2.0</div>
     <h1 class="masthead-title">AI Governance<br><em>Playbook</em></h1>
   </div>
   <div class="masthead-meta">
     For: AI Enablement Leaders<br>
-    Context: Enterprise Transformation<br>
-    Scope: Strategy → Production<br>
-    Updated: April 2026
+    Built Around: Five Phases, Discover to Embed<br>
+    Updated: December 2026
   </div>
-</div>
+</header>
 
-<!-- ROW 1: The Mandate + 5 Pillars -->
+<!-- WHY + PILLARS -->
 <div class="grid grid-2-1" style="margin-bottom:20px;">
 
   <div class="card card-dark">
-    <div class="card-num">01 — The mandate</div>
-    <div class="card-title">What governance<br>actually is</div>
-    <p class="pullquote">"Move fast responsibly — governance is the system that makes speed safe, not slow."</p>
-    <div style="margin-top:14px; font-size:14px; color:#d8cfc0; line-height:1.6;">
-      Governance isn't about control. It's about clarity. Who decides what. Who is accountable. What good looks like. What happens when it doesn't. Done well, it removes the ambiguity that slows AI programmes down — and the risk that stops them getting executive support.
+    <div class="card-num">01 · Why Bother</div>
+    <h2 class="card-title">What Governance Is For</h2>
+    <div style="font-size:14px; color:#d8cfc0; line-height:1.6;">
+      <p>Governance is about clarity. Who decides, who is accountable, what good looks like, and what happens when something goes wrong.</p>
+      <p style="margin-top:10px;">When those answers are written down early, AI work moves faster. Teams stop waiting for permission, and executives stop worrying about surprises. This playbook follows the five phases I use with clients and shows what to govern in each one.</p>
     </div>
     <div class="tags" style="margin-top:14px;">
-      <span class="tag" style="border:0.75px solid #f05a00; color:#f05a00; font-family:var(--mono); font-size:9px; padding:2px 7px; letter-spacing:0.08em; text-transform:uppercase;">Accountable</span>
-      <span class="tag" style="border:0.75px solid #f05a00; color:#f05a00; font-family:var(--mono); font-size:9px; padding:2px 7px; letter-spacing:0.08em; text-transform:uppercase;">Transparent</span>
-      <span class="tag" style="border:0.75px solid #f05a00; color:#f05a00; font-family:var(--mono); font-size:9px; padding:2px 7px; letter-spacing:0.08em; text-transform:uppercase;">Repeatable</span>
-      <span class="tag" style="border:0.75px solid #f05a00; color:#f05a00; font-family:var(--mono); font-size:9px; padding:2px 7px; letter-spacing:0.08em; text-transform:uppercase;">Proportionate</span>
+      <span class="tag tag-outline" style="border-color:#f05a00; color:#f05a00;">Accountable</span>
+      <span class="tag tag-outline" style="border-color:#f05a00; color:#f05a00;">Transparent</span>
+      <span class="tag tag-outline" style="border-color:#f05a00; color:#f05a00;">Repeatable</span>
+      <span class="tag tag-outline" style="border-color:#f05a00; color:#f05a00;">Proportionate</span>
     </div>
   </div>
 
   <div class="card card-accent">
-    <div class="card-num">The 5 pillars</div>
-    <div class="card-title">What you govern</div>
+    <div class="card-num">The Five Pillars</div>
+    <h2 class="card-title">What You Govern</h2>
     <ul class="rule-list">
-      <li><span class="bullet">01</span><span><strong>Strategy</strong> — What AI we do & why</span></li>
-      <li><span class="bullet">02</span><span><strong>Risk</strong> — What could go wrong</span></li>
-      <li><span class="bullet">03</span><span><strong>Data</strong> — What feeds the models</span></li>
-      <li><span class="bullet">04</span><span><strong>People</strong> — Who can use what, how</span></li>
-      <li><span class="bullet">05</span><span><strong>Outcomes</strong> — Did it work, is it safe</span></li>
+      <li><span class="bullet">01</span><span><strong>Strategy</strong>: which AI work we do, and why</span></li>
+      <li><span class="bullet">02</span><span><strong>Risk</strong>: what could go wrong, and how badly</span></li>
+      <li><span class="bullet">03</span><span><strong>Data</strong>: what goes into the models, and where it came from</span></li>
+      <li><span class="bullet">04</span><span><strong>People</strong>: who can use what, and how</span></li>
+      <li><span class="bullet">05</span><span><strong>Outcomes</strong>: whether it worked, and whether it stayed safe</span></li>
     </ul>
   </div>
 
 </div>
 
 <!-- PHASE STRIP -->
-<div class="section-label">02 — Enablement lifecycle</div>
-<div class="phase-strip-wrap" style="margin-bottom:20px;">
+<div class="section-label">02 · How I Engage, and Where Governance Fits</div>
+<nav class="phase-strip-wrap" style="margin-bottom:8px;">
 <div class="phase-strip">
-  <div class="phase-cell">
+  <a class="phase-cell" href="#discover">
     <div class="phase-num">Phase 01</div>
     <div class="phase-name">Discover</div>
-    <div class="phase-desc">Map use cases. Score on value, feasibility, risk. Build the pipeline.</div>
-  </div>
-  <div class="phase-cell">
+    <div class="phase-desc">Sit with the people doing the work and find where AI would genuinely help.</div>
+    <div class="phase-gate"><b>Gate</b><br>Each idea has a named business owner.</div>
+  </a>
+  <a class="phase-cell" href="#shape">
     <div class="phase-num">Phase 02</div>
-    <div class="phase-name">Validate</div>
-    <div class="phase-desc">Prototype. De-risk investment. Get stakeholder buy-in before full build.</div>
-  </div>
-  <div class="phase-cell">
+    <div class="phase-name">Shape and Govern</div>
+    <div class="phase-desc">Pick the few ideas worth funding, and agree the guardrails before anything ships.</div>
+    <div class="phase-gate"><b>Gate</b><br>Risk tier set and score recorded.</div>
+  </a>
+  <a class="phase-cell" href="#prototype">
     <div class="phase-num">Phase 03</div>
-    <div class="phase-name">Build</div>
-    <div class="phase-desc">Govern data, model selection, security, and responsible AI by design.</div>
-  </div>
-  <div class="phase-cell">
+    <div class="phase-name">Prototype</div>
+    <div class="phase-desc">Build a rough working version in days, so people can try it rather than imagine it.</div>
+    <div class="phase-gate"><b>Gate</b><br>Passes the one-page test.</div>
+  </a>
+  <a class="phase-cell" href="#deliver">
     <div class="phase-num">Phase 04</div>
-    <div class="phase-name">Deploy</div>
-    <div class="phase-desc">Release with guardrails. Adoption program. Training. Change management.</div>
-  </div>
-  <div class="phase-cell">
+    <div class="phase-name">Deliver</div>
+    <div class="phase-desc">Get it built and live with a small team working in short cycles.</div>
+    <div class="phase-gate"><b>Gate</b><br>Responsible AI checks signed off.</div>
+  </a>
+  <a class="phase-cell" href="#embed">
     <div class="phase-num">Phase 05</div>
-    <div class="phase-name">Measure</div>
-    <div class="phase-desc">Track ROI, adoption, risk posture. Report to exec. Iterate.</div>
-  </div>
+    <div class="phase-name">Embed</div>
+    <div class="phase-desc">Teach the team to run it, measure it and keep improving it on their own.</div>
+    <div class="phase-gate"><b>Gate</b><br>The owner reports on it without outside help.</div>
+  </a>
 </div>
-</div>
+</nav>
+<p class="note" style="margin-bottom:8px;">Governance is lighter at the start and heavier near release. A prototype on test data doesn't need a board paper. A customer-facing release does.</p>
 
-<!-- ROW 2: Risk + Use Case Scoring + Dos/Don'ts -->
-<div class="grid grid-3" style="margin-bottom:20px;">
-
-  <div class="card card-tinted">
-    <div class="card-num">03 — Risk classification</div>
-    <div class="card-title">Traffic light model</div>
-    <div class="tl-row"><span class="dot dot-green"></span><span><strong>Low</strong> — Internal productivity tools. Copilot, summarisation, drafting. Fast-track with basic controls.</span></div>
-    <div class="tl-row"><span class="dot dot-amber"></span><span><strong>Medium</strong> — Customer-facing, automated decisions. Full review. Legal, InfoSec, Data sign-off required.</span></div>
-    <div class="tl-row"><span class="dot dot-red"></span><span><strong>High</strong> — Autonomous action, financial or HR impact, regulated context. Board-level sign-off. External audit.</span></div>
-    <div style="margin-top:10px; font-size:13px; color:var(--muted);">Apply this before you write a single line of code. Risk class determines governance tier.</div>
+<!-- PHASE 01 DISCOVER -->
+<section id="discover">
+  <div class="phase-head">
+    <span class="phase-head-num">Phase 01</span>
+    <h2 class="phase-head-name">Discover</h2>
+    <span class="phase-head-intent">Find out where AI would help, and what people are already using without telling anyone.</span>
   </div>
-
-  <div class="card card-default">
-    <div class="card-num">04 — Use case prioritisation</div>
-    <div class="card-title">Score before you build</div>
-    <ul class="rule-list">
-      <li><span class="bullet">V</span><span><strong>Value</strong> — Revenue, cost, CX, efficiency. Quantify it. Estimates are fine.</span></li>
-      <li><span class="bullet">F</span><span><strong>Feasibility</strong> — Data ready? Tech stack compatible? Team capable?</span></li>
-      <li><span class="bullet">R</span><span><strong>Risk</strong> — Regulatory exposure? Reputational? Reversible if wrong?</span></li>
-      <li><span class="bullet">S</span><span><strong>Speed</strong> — Time to first value. Quick wins build mandate.</span></li>
-      <li><span class="bullet">A</span><span><strong>Alignment</strong> — Does leadership care? Is it in the strategy?</span></li>
-    </ul>
-    <div style="margin-top:10px; padding:10px; background:var(--royal-light); border-radius:6px; font-size:13px; color:var(--royal);">
-      Score 1–5 each. Rank by total. Defend deviations explicitly.
+  <div class="grid grid-2">
+    <div class="card card-default">
+      <div class="card-num">03 · Discovery Questions</div>
+      <h3 class="card-title">What to Ask First</h3>
+      <ul class="rule-list">
+        <li><span class="bullet">?</span><span>Where does the work slow down or pile up?</span></li>
+        <li><span class="bullet">?</span><span>Which decisions need judgement, and which are routine?</span></li>
+        <li><span class="bullet">?</span><span>What data does this work touch, and who owns it?</span></li>
+        <li><span class="bullet">?</span><span>Who gets hurt if the AI gets it wrong?</span></li>
+        <li><span class="bullet">?</span><span>What would "better" look like to the person doing the job?</span></li>
+      </ul>
+    </div>
+    <div class="card card-tinted">
+      <div class="card-num">04 · Shadow AI</div>
+      <h3 class="card-title">Start With What's Already There</h3>
+      <ul class="rule-list">
+        <li><span class="bullet">→</span><span>Assume people already use AI tools at work. Ask before you judge.</span></li>
+        <li><span class="bullet">→</span><span>Run an amnesty. Invite teams to say what they use, with no penalty.</span></li>
+        <li><span class="bullet">→</span><span>Publish an approved tools list, and make the safe option the easy one.</span></li>
+        <li><span class="bullet">→</span><span>Say plainly what data must never leave the organisation.</span></li>
+        <li><span class="bullet">→</span><span>Give teams a quick way to ask for a new tool.</span></li>
+      </ul>
     </div>
   </div>
+</section>
 
-  <div class="card card-default">
-    <div class="card-num">05 — Common failure modes</div>
-    <div class="card-title">What kills programmes</div>
-    <ul class="rule-list">
-      <li><span class="bullet" style="color:var(--accent);">✗</span><span>Governance added at the end, not the start</span></li>
-      <li><span class="bullet" style="color:var(--accent);">✗</span><span>No single owner — everyone owns it, nobody does</span></li>
-      <li><span class="bullet" style="color:var(--accent);">✗</span><span>Use cases chosen on excitement, not value</span></li>
-      <li><span class="bullet" style="color:var(--accent);">✗</span><span>Tech team runs it without business buy-in</span></li>
-      <li><span class="bullet" style="color:var(--accent);">✗</span><span>No adoption plan — tools built, nobody uses them</span></li>
-      <li><span class="bullet" style="color:var(--accent);">✗</span><span>ROI claimed before measurement baseline set</span></li>
-      <li><span class="bullet" style="color:var(--accent);">✗</span><span>Shadow AI tolerated — no policy, no visibility</span></li>
-    </ul>
+<!-- PHASE 02 SHAPE AND GOVERN -->
+<section id="shape">
+  <div class="phase-head">
+    <span class="phase-head-num">Phase 02</span>
+    <h2 class="phase-head-name">Shape and Govern</h2>
+    <span class="phase-head-intent">Most of the governance work happens here, before anyone builds anything.</span>
   </div>
-
-</div>
-
-<!-- ROW 3: Responsible AI + Roles + KPIs -->
-<div class="grid grid-3" style="margin-bottom:20px;">
-
-  <div class="card card-default">
-    <div class="card-num">06 — Responsible AI non-negotiables</div>
-    <div class="card-title">Built in, not bolted on</div>
-    <ul class="checklist">
-      <li><span class="check-box"></span><span>Data provenance documented for all training/inference inputs</span></li>
-      <li><span class="check-box"></span><span>Bias assessment run before customer-facing deployment</span></li>
-      <li><span class="check-box"></span><span>Human-in-the-loop defined for high-stakes decisions</span></li>
-      <li><span class="check-box"></span><span>Model explainability requirement set at design stage</span></li>
-      <li><span class="check-box"></span><span>Consent and privacy review with Legal before data use</span></li>
-      <li><span class="check-box"></span><span>Incident response plan documented and tested</span></li>
-      <li><span class="check-box"></span><span>Ongoing monitoring cadence agreed — not set-and-forget</span></li>
-    </ul>
+  <div class="grid grid-3">
+    <div class="card card-tinted">
+      <div class="card-num">05 · Risk Tiers</div>
+      <h3 class="card-title">The Traffic Light Model</h3>
+      <div class="tl-row"><span class="dot dot-green"></span><span><strong>Low</strong>: internal productivity, such as Copilot, summaries and drafting. Fast-track with basic controls.</span></div>
+      <div class="tl-row"><span class="dot dot-amber"></span><span><strong>Medium</strong>: customer-facing or automated decisions. Full review, with Legal, InfoSec and Data signing off.</span></div>
+      <div class="tl-row"><span class="dot dot-red"></span><span><strong>High</strong>: autonomous action, financial or HR impact, or a regulated setting. Executive sign-off and an external audit.</span></div>
+      <p class="note">Set the tier before any build starts. The tier decides how much of the rest of this playbook applies.</p>
+    </div>
+    <div class="card card-default">
+      <div class="card-num">06 · Use Case Scoring</div>
+      <h3 class="card-title">Score Before You Fund</h3>
+      <ul class="rule-list">
+        <li><span class="bullet">V</span><span><strong>Value</strong>: revenue, cost, customer or time saved. A rough estimate is fine.</span></li>
+        <li><span class="bullet">F</span><span><strong>Feasibility</strong>: is the data ready, does the tech fit, can the team do it?</span></li>
+        <li><span class="bullet">R</span><span><strong>Risk</strong>: regulatory or reputational exposure, and can we undo it?</span></li>
+        <li><span class="bullet">S</span><span><strong>Speed</strong>: how soon it pays off. Early wins earn you the next mandate.</span></li>
+        <li><span class="bullet">A</span><span><strong>Alignment</strong>: does leadership care, and is it in the strategy?</span></li>
+      </ul>
+      <div style="margin-top:10px; padding:10px; background:var(--royal-light); border-radius:6px; font-size:13px; color:var(--royal);">
+        Score each 1 to 5 and rank by total. If you pick something out of order, write down why.
+      </div>
+    </div>
+    <div class="card card-royal">
+      <div class="card-num">07 · Roles</div>
+      <h3 class="card-title">Who Does What</h3>
+      <ul class="rule-list">
+        <li><span class="bullet">A</span><span><strong>Head of AI</strong>: owns the strategy, roadmap and return. Answers to the executive.</span></li>
+        <li><span class="bullet">R</span><span><strong>AI Tech Lead</strong>: architecture, model choice and security.</span></li>
+        <li><span class="bullet">C</span><span><strong>InfoSec and Legal</strong>: risk tier, data use and compliance.</span></li>
+        <li><span class="bullet">C</span><span><strong>Business Owner</strong>: the value case and whether people are ready to adopt it.</span></li>
+        <li><span class="bullet">I</span><span><strong>Executive and Board</strong>: progress, risk and return, on a set rhythm.</span></li>
+      </ul>
+      <p class="note" style="color:rgba(255,255,255,0.6); font-size:12px;">A = Accountable · R = Responsible · C = Consulted · I = Informed</p>
+    </div>
   </div>
+</section>
 
-  <div class="card card-royal">
-    <div class="card-num">07 — Governance RACI</div>
-    <div class="card-title">Who does what</div>
-    <ul class="rule-list">
-      <li><span class="bullet" style="color:#fff;">A</span><span><strong>Head of AI</strong> — Owns strategy, roadmap, ROI. Accountable to exec.</span></li>
-      <li><span class="bullet" style="color:#fff;">R</span><span><strong>AI Tech Lead</strong> — Responsible for architecture, model selection, security.</span></li>
-      <li><span class="bullet" style="color:#fff;">C</span><span><strong>InfoSec / Legal</strong> — Consulted on risk tier, data use, compliance.</span></li>
-      <li><span class="bullet" style="color:#fff;">C</span><span><strong>Business Owner</strong> — Consulted on use case value and adoption readiness.</span></li>
-      <li><span class="bullet" style="color:#fff;">I</span><span><strong>Exec / Board</strong> — Informed on progress, risk posture, ROI at cadence.</span></li>
-    </ul>
-    <div style="margin-top:8px; font-size:12px; color:rgba(255,255,255,0.6);">A = Accountable · R = Responsible · C = Consulted · I = Informed</div>
+<!-- PHASE 03 PROTOTYPE -->
+<section id="prototype">
+  <div class="phase-head">
+    <span class="phase-head-num">Phase 03</span>
+    <h2 class="phase-head-name">Prototype</h2>
+    <span class="phase-head-intent">Keep it fast and cheap, inside a few simple rules.</span>
   </div>
-
-  <div class="card card-dark">
-    <div class="card-num">08 — What good looks like</div>
-    <div class="card-title">12-month success markers</div>
-    <ul class="rule-list">
-      <li><span class="bullet">→</span><span>Prioritised roadmap with clear ROI hypotheses per initiative</span></li>
-      <li><span class="bullet">→</span><span>At least 3 use cases moved from pilot to production</span></li>
-      <li><span class="bullet">→</span><span>Governance framework adopted — not on a shelf</span></li>
-      <li><span class="bullet">→</span><span>Measurable uplift in AI literacy across the org</span></li>
-      <li><span class="bullet">→</span><span>Zero shadow AI incidents — policy known and followed</span></li>
-      <li><span class="bullet">→</span><span>Exec reporting rhythm established with real KPIs</span></li>
-    </ul>
+  <div class="grid grid-2">
+    <div class="card card-default">
+      <div class="card-num">08 · Prototype Rules</div>
+      <h3 class="card-title">Safe to Try</h3>
+      <ul class="rule-list">
+        <li><span class="bullet">→</span><span>Use approved tools in a sandbox, not production systems.</span></li>
+        <li><span class="bullet">→</span><span>Use test or synthetic data. Never live customer data.</span></li>
+        <li><span class="bullet">→</span><span>Time-box it to days, with a decision date in the diary.</span></li>
+        <li><span class="bullet">→</span><span>Write down up front what would make you stop.</span></li>
+        <li><span class="bullet">→</span><span>Put it in front of the people who'll use it, early and often.</span></li>
+      </ul>
+    </div>
+    <div class="card card-accent">
+      <div class="card-num">09 · Gate to Deliver</div>
+      <h3 class="card-title">The One-Page Test</h3>
+      <ul class="rule-list">
+        <li><span class="bullet">?</span><span>Does this use case have a named business owner?</span></li>
+        <li><span class="bullet">?</span><span>Was the risk tier set before the build started?</span></li>
+        <li><span class="bullet">?</span><span>Is there a success measure, with a baseline?</span></li>
+        <li><span class="bullet">?</span><span>Do we know exactly what data it will use?</span></li>
+        <li><span class="bullet">?</span><span>Is there a human to escalate to when it fails?</span></li>
+        <li><span class="bullet">?</span><span>Have Legal and InfoSec seen it?</span></li>
+        <li><span class="bullet">?</span><span>Is there an adoption plan beyond "we'll train people"?</span></li>
+      </ul>
+      <p class="note" style="color:rgba(255,255,255,0.8);">Any "no" means fix that gap before you start delivery.</p>
+    </div>
   </div>
+</section>
 
-</div>
-
-<!-- ROW 4: KPIs + Exec Comms -->
-<div class="section-label">09 — Metrics that matter</div>
-<div class="kpi-row" style="margin-bottom:20px; border-radius:var(--radius); background:var(--royal); box-shadow:0 4px 16px rgba(26,79,214,0.25); overflow:hidden;">
-  <div class="kpi"><div class="kpi-val">%</div><div class="kpi-label">Adoption rate by<br>target user group</div></div>
-  <div class="kpi" style="border-left:0.5px solid rgba(255,255,255,0.2);"><div class="kpi-val">£$</div><div class="kpi-label">Quantified value<br>per use case</div></div>
-  <div class="kpi" style="border-left:0.5px solid rgba(255,255,255,0.2);"><div class="kpi-val">∆t</div><div class="kpi-label">Cycle time reduction<br>in targeted workflows</div></div>
-  <div class="kpi" style="border-left:0.5px solid rgba(255,255,255,0.2);"><div class="kpi-val">0</div><div class="kpi-label">Critical AI incidents<br>post-deployment</div></div>
-</div>
-
-<!-- ROW 5: Exec Narrative + Shadow AI + Quick Ref -->
-<div class="grid grid-3" style="margin-bottom:20px;">
-
-  <div class="card card-default">
-    <div class="card-num">10 — Exec comms formula</div>
-    <div class="card-title">How to report upward</div>
-    <ul class="rule-list">
-      <li><span class="bullet">1</span><span><strong>What we committed to</strong> — the original business case</span></li>
-      <li><span class="bullet">2</span><span><strong>Where we are</strong> — milestone + adoption status</span></li>
-      <li><span class="bullet">3</span><span><strong>What we've proven</strong> — measured value so far</span></li>
-      <li><span class="bullet">4</span><span><strong>What's at risk</strong> — honest blockers, not buried</span></li>
-      <li><span class="bullet">5</span><span><strong>What we need</strong> — specific ask, if any</span></li>
-    </ul>
-    <div style="margin-top:8px; font-size:13px; color:var(--muted);">One slide per initiative. Never lead with technology. Always lead with business outcome.</div>
+<!-- PHASE 04 DELIVER -->
+<section id="deliver">
+  <div class="phase-head">
+    <span class="phase-head-num">Phase 04</span>
+    <h2 class="phase-head-name">Deliver</h2>
+    <span class="phase-head-intent">Build the controls in as you go, sprint by sprint, so release day holds no surprises.</span>
   </div>
-
-  <div class="card card-tinted">
-    <div class="card-num">11 — Shadow AI policy</div>
-    <div class="card-title">The silent risk</div>
-    <ul class="rule-list">
-      <li><span class="bullet">→</span><span>Assume it's already happening. Respond with enablement, not just prohibition.</span></li>
-      <li><span class="bullet">→</span><span>Publish an approved tools list. Make safe options easy to access.</span></li>
-      <li><span class="bullet">→</span><span>Create a fast-track intake for teams wanting to try new tools.</span></li>
-      <li><span class="bullet">→</span><span>Define what data must never leave the organisation. Make it simple.</span></li>
-      <li><span class="bullet">→</span><span>Amnesty period — invite teams to declare what they're using now.</span></li>
-    </ul>
+  <div class="grid grid-2">
+    <div class="card card-default">
+      <div class="card-num">10 · Responsible AI</div>
+      <h3 class="card-title">Checks Before Release</h3>
+      <ul class="checklist">
+        <li><span class="check-box"></span><span>Where every input to the model comes from is written down</span></li>
+        <li><span class="check-box"></span><span>Bias tested before anything goes in front of customers</span></li>
+        <li><span class="check-box"></span><span>A human signs off on high-stakes decisions</span></li>
+        <li><span class="check-box"></span><span>We can explain a result to the person it affects</span></li>
+        <li><span class="check-box"></span><span>Legal has reviewed consent and privacy before data is used</span></li>
+        <li><span class="check-box"></span><span>An incident plan exists and has been rehearsed</span></li>
+        <li><span class="check-box"></span><span>Someone is named to watch it after launch, on a set schedule</span></li>
+      </ul>
+    </div>
+    <div class="card card-dark">
+      <div class="card-num">11 · Release</div>
+      <h3 class="card-title">Go Live in Small Steps</h3>
+      <ul class="rule-list">
+        <li><span class="bullet">→</span><span>Release to a small group first, then widen.</span></li>
+        <li><span class="bullet">→</span><span>Log inputs and outputs so you can explain what happened later.</span></li>
+        <li><span class="bullet">→</span><span>Have a way to switch it off, and test that it works.</span></li>
+        <li><span class="bullet">→</span><span>Keep the business owner in sprint reviews, not just the tech team.</span></li>
+        <li><span class="bullet">→</span><span>Agree how often you'll check it before launch day.</span></li>
+      </ul>
+    </div>
   </div>
+</section>
 
-  <div class="card card-accent">
-    <div class="card-num">12 — Quick reference</div>
-    <div class="card-title">The one-page test</div>
-    <ul class="rule-list">
-      <li><span class="bullet">?</span><span>Does this use case have a named business owner?</span></li>
-      <li><span class="bullet">?</span><span>Has risk been classified before any build started?</span></li>
-      <li><span class="bullet">?</span><span>Is there a measurable success metric defined?</span></li>
-      <li><span class="bullet">?</span><span>Do we know what data this model will use?</span></li>
-      <li><span class="bullet">?</span><span>Is there a human escalation path if it fails?</span></li>
-      <li><span class="bullet">?</span><span>Has Legal/InfoSec been consulted?</span></li>
-      <li><span class="bullet">?</span><span>Is there an adoption plan beyond "we'll train people"?</span></li>
-    </ul>
-    <div style="margin-top:8px; font-size:13px; color:rgba(255,255,255,0.75);">If you can't answer yes to all 7 — stop. Fix the gaps first.</div>
+<!-- PHASE 05 EMBED -->
+<section id="embed">
+  <div class="phase-head">
+    <span class="phase-head-num">Phase 05</span>
+    <h2 class="phase-head-name">Embed</h2>
+    <span class="phase-head-intent">Governance becomes part of how the team works, and stops being a project.</span>
   </div>
+  <div class="section-label">12 · Metrics That Matter</div>
+  <div class="kpi-row" style="margin-bottom:16px; border-radius:var(--radius); background:var(--royal); box-shadow:0 4px 16px rgba(26,79,214,0.25); overflow:hidden;">
+    <div class="kpi"><div class="kpi-val">%</div><div class="kpi-label">Adoption by<br>target user group</div></div>
+    <div class="kpi" style="border-left:0.5px solid rgba(255,255,255,0.2);"><div class="kpi-val">$</div><div class="kpi-label">Measured value<br>per use case</div></div>
+    <div class="kpi" style="border-left:0.5px solid rgba(255,255,255,0.2);"><div class="kpi-val">∆t</div><div class="kpi-label">Time saved in<br>the target workflow</div></div>
+    <div class="kpi" style="border-left:0.5px solid rgba(255,255,255,0.2);"><div class="kpi-val">0</div><div class="kpi-label">Serious AI incidents<br>after release</div></div>
+  </div>
+  <div class="grid grid-3">
+    <div class="card card-default">
+      <div class="card-num">13 · Reporting Upward</div>
+      <h3 class="card-title">What to Tell the Executive</h3>
+      <ul class="rule-list">
+        <li><span class="bullet">1</span><span><strong>What We Committed To</strong>: the original business case</span></li>
+        <li><span class="bullet">2</span><span><strong>Where We Are</strong>: milestones and adoption</span></li>
+        <li><span class="bullet">3</span><span><strong>What We've Proven</strong>: value measured so far</span></li>
+        <li><span class="bullet">4</span><span><strong>What's at Risk</strong>: the real blockers, stated plainly</span></li>
+        <li><span class="bullet">5</span><span><strong>What We Need</strong>: a specific ask, if there is one</span></li>
+      </ul>
+      <p class="note">One slide per initiative. Start with the business result, then the technology.</p>
+    </div>
+    <div class="card card-dark">
+      <div class="card-num">14 · After 12 Months</div>
+      <h3 class="card-title">What Good Looks Like</h3>
+      <ul class="rule-list">
+        <li><span class="bullet">→</span><span>A ranked roadmap with a value case for each item</span></li>
+        <li><span class="bullet">→</span><span>At least three use cases out of pilot and in production</span></li>
+        <li><span class="bullet">→</span><span>The governance framework in daily use</span></li>
+        <li><span class="bullet">→</span><span>A measurable lift in AI literacy across the organisation</span></li>
+        <li><span class="bullet">→</span><span>No shadow AI incidents, because people know the policy</span></li>
+        <li><span class="bullet">→</span><span>A regular executive report with real numbers in it</span></li>
+      </ul>
+    </div>
+    <div class="card card-default">
+      <div class="card-num">15 · Failure Modes</div>
+      <h3 class="card-title">Where Programmes Go Wrong</h3>
+      <ul class="rule-list">
+        <li><span class="bullet">✗</span><span>Shadow AI ignored, so there's no policy and no visibility<span class="phase-chip">Discover</span></span></li>
+        <li><span class="bullet">✗</span><span>No single owner, so nobody owns it<span class="phase-chip">Discover</span></span></li>
+        <li><span class="bullet">✗</span><span>Use cases picked on excitement instead of value<span class="phase-chip">Shape</span></span></li>
+        <li><span class="bullet">✗</span><span>Governance added at the end instead of the start<span class="phase-chip">Shape</span></span></li>
+        <li><span class="bullet">✗</span><span>The tech team builds it without the business<span class="phase-chip">Deliver</span></span></li>
+        <li><span class="bullet">✗</span><span>Tools built that nobody uses<span class="phase-chip">Embed</span></span></li>
+        <li><span class="bullet">✗</span><span>Return claimed before a baseline was set<span class="phase-chip">Embed</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-</div>
+<footer class="footer">
+  <span>AI Governance Playbook · Field Reference v2.0 · December 2026</span>
+  <span>Sid Lammata · <a href="https://lowcodesid.github.io/sid-lammata/">lowcodesid.github.io/sid-lammata</a></span>
+</footer>
 
-<div class="footer">
-  <span>AI Governance Playbook · Field Reference v1.0 · April 2026</span>
-  <span>Sid Lammata · AI Strategy & Enablement · <a href="/cdn-cgi/l/email-protection" class="__cf_ema
+</body>
+</html>
